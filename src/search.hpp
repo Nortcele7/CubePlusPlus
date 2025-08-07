@@ -4,11 +4,22 @@
 #include "cube.h"
 #include "algo.h"
 #include "search.hpp"
+
+// Check if we have proper threading support
+#ifdef _WIN32
+    // On Windows with MinGW, threading support is often incomplete
+    #if defined(__MINGW32__) || defined(__MINGW64__)
+        #define NO_THREADING
+    #endif
+#endif
+
+#ifndef NO_THREADING
 #include <thread>
 #include <future>
 #include <atomic>
 #include <mutex>
 #include <condition_variable>
+#endif
 
 namespace rubik_cube
 {
@@ -21,9 +32,14 @@ struct search_info_t
 	move_seq_t* seq;
 
 	int tid;
+#ifndef NO_THREADING
 	std::atomic<int>* result_id;
+#else
+	int* result_id;
+#endif
 };
 
+#ifndef NO_THREADING
 template<typename SearchFunc>
 inline bool search_multi_thread(
 	int thread_num, 
@@ -101,6 +117,19 @@ inline bool search_multi_thread(
 		return true;
 	} else return false;
 }
+#else
+// Dummy implementation for systems without threading support
+template<typename SearchFunc>
+inline bool search_multi_thread(
+	int thread_num, 
+	const search_info_t& s,
+	SearchFunc search)
+{
+	// Fallback to single-threaded search
+	return search(s);
+}
+#endif
+
 } // namespace rubik_cube
 
 #endif // __SEARCH_HPP__
