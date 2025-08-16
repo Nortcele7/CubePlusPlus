@@ -3,9 +3,9 @@
 
 #include "cube.h"
 #include "cube4.h"
-#include "algo.h"
+// #include "cube4.h"
 #include <memory>
-
+//	virtual void set_cube(const cube4_t&) = 0;
 namespace rubik_cube
 {
 class viewer_t

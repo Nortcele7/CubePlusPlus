@@ -73,7 +73,7 @@ public:
 	void run();
 	bool init(int&, char**&);
 	void set_cube(const cube_t&);
-	void set_cube(const cube4_t&);
+//	void set_cube(const cube4_t&);
 	void set_rotate_duration(double);
 	void add_rotate(face_t::face_type, int);
 	void add_rotate(face_t::face_type, int, int);
@@ -106,7 +106,7 @@ private:
 
 	int cube_size;
 	cube_t cube;
-	cube4_t cube4;
+//	cube4_t cube4;
 
 	GLFWwindow* window;
 	bool interactive_mode;
@@ -165,7 +165,7 @@ void viewer_gl::run()
 		update_rotate();
 		if(cube_size == 3)
 			draw_cube(cube);
-		else draw_cube(cube4);
+		// else draw_cube(cube4);
 
 		glfwSwapBuffers(window);
 	}
@@ -180,10 +180,11 @@ void viewer_gl::set_cube(const cube_t& cube)
 }
 
 void viewer_gl::set_cube(const cube4_t& cube)
-{
-	cube_size = 4;
-	this->cube4 = cube;
-}
+// void viewer_gl::set_cube(const cube4_t& cube)
+// {
+//	cube_size = 4;
+//	this->cube4 = cube;
+// }
 
 void viewer_gl::add_rotate(face_t::face_type type, int cnt)
 {
@@ -245,9 +246,9 @@ void viewer_gl::update_rotate()
 		std::fill(rotate_mask, rotate_mask + 3, -1);
 		if(cube_size == 3) {
 			cube.rotate(ftype, cnt);
-		} else {
-			cube4.rotate(ftype, depth, cnt);
-		}
+		// } else {
+		//	cube4.rotate(ftype, depth, cnt);
+		// }
 		rotate_que.pop();
 		
 		// Print the move that was just executed
@@ -559,3 +560,4 @@ std::shared_ptr<viewer_t> create_opengl_viewer()
 }
 
 } // namespace rubik_cube
+}
